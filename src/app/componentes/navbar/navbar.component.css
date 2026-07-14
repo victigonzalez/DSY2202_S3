@@ -1,0 +1,55 @@
+/* Estilos propios del navbar (sobre la base de Bootstrap) */
+.taberna-navbar {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  border-bottom: 2px solid var(--color-borde);
+  padding: 0.8rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.taberna-brand {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-acento) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.taberna-dado {
+  display: inline-block;
+  animation: rotarDado 4s linear infinite;
+}
+
+.taberna-navbar .nav-link {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  color: var(--color-texto) !important;
+  white-space: nowrap;
+  transition: color var(--transicion-rapida);
+}
+
+.taberna-navbar .nav-link:hover,
+.taberna-navbar .nav-link.activo {
+  color: var(--color-acento) !important;
+}
+
+/* Icono del botón hamburguesa en tono claro */
+.navbar-toggler {
+  border-color: var(--color-borde);
+}
+
+/* Contador del carrito */
+.badge-carrito {
+  background-color: var(--color-acento);
+  color: #fff;
+  border-radius: 50px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Enlace "Salir" se comporta como botón */
+.nav-salir { cursor: pointer; }

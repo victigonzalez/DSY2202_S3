@@ -1,0 +1,1006 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>La Taberna del Dado</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">La Taberna del Dado</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminDashboardComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/componentes/admin-dashboard/admin-dashboard.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Dashboard del administrador (ruta protegida /admin/dashboard).</p>
+<p>Muestra estadísticas del catálogo y, además, consume el JSON local de
+ventas mensuales a través de EstadisticasService (HttpClient) para
+mostrarlas en tarjetas y en una tabla.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-dashboard</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>ClpPipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./admin-dashboard.component.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>ClpPipe</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#conDescuento" >conDescuento</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalCategorias" >totalCategorias</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalProductos" >totalProductos</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalUnidades" >totalUnidades</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalVendido" >totalVendido</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#valorInventario" >valorInventario</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#ventas" >ventas</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(productoService: <a href="../injectables/ProductoService.html" target="_self">ProductoService</a>, estadisticasService: <a href="../injectables/EstadisticasService.html" target="_self">EstadisticasService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:34</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>productoService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProductoService.html" target="_self" >ProductoService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>estadisticasService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/EstadisticasService.html" target="_self" >EstadisticasService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="conDescuento"></a>
+                    <span class="name">
+                        <span ><b>conDescuento</b></span>
+                        <a href="#conDescuento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalCategorias"></a>
+                    <span class="name">
+                        <span ><b>totalCategorias</b></span>
+                        <a href="#totalCategorias"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>CATEGORIAS.length</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalProductos"></a>
+                    <span class="name">
+                        <span ><b>totalProductos</b></span>
+                        <a href="#totalProductos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalUnidades"></a>
+                    <span class="name">
+                        <span ><b>totalUnidades</b></span>
+                        <a href="#totalUnidades"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalVendido"></a>
+                    <span class="name">
+                        <span ><b>totalVendido</b></span>
+                        <a href="#totalVendido"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="valorInventario"></a>
+                    <span class="name">
+                        <span ><b>valorInventario</b></span>
+                        <a href="#valorInventario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ventas"></a>
+                    <span class="name">
+                            <span class="modifier">Optional</span>
+                        <span ><b>ventas</b></span>
+                        <a href="#ventas"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/VentasMensuales.html" target="_self" >VentasMensuales</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/componentes/admin-dashboard/admin-dashboard.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { ProductoService } from &#x27;../../services/producto.service&#x27;;
+import { EstadisticasService } from &#x27;../../services/estadisticas.service&#x27;;
+import { CATEGORIAS } from &#x27;../../data/categorias&#x27;;
+import { VentasMensuales } from &#x27;../../models/ventas-mensuales&#x27;;
+import { ClpPipe } from &#x27;../../pipes/clp.pipe&#x27;;
+
+/**
+ * Dashboard del administrador (ruta protegida /admin/dashboard).
+ *
+ * Muestra estadísticas del catálogo y, además, consume el JSON local de
+ * ventas mensuales a través de EstadisticasService (HttpClient) para
+ * mostrarlas en tarjetas y en una tabla.
+ */
+@Component({
+  selector: &#x27;app-admin-dashboard&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterLink, ClpPipe],
+  templateUrl: &#x27;./admin-dashboard.component.html&#x27;,
+  styleUrl: &#x27;./admin-dashboard.component.css&#x27;
+})
+export class AdminDashboardComponent implements OnInit {
+  // Estadísticas del catálogo.
+  totalProductos &#x3D; 0;
+  totalCategorias &#x3D; CATEGORIAS.length;
+  conDescuento &#x3D; 0;
+  valorInventario &#x3D; 0;
+
+  // Datos del JSON de ventas mensuales.
+  ventas?: VentasMensuales;
+  totalVendido &#x3D; 0;
+  totalUnidades &#x3D; 0;
+
+  constructor(
+    private productoService: ProductoService,
+    private estadisticasService: EstadisticasService
+  ) {}
+
+  ngOnInit(): void {
+    // Estadísticas del catálogo (GET a la API de productos).
+    this.productoService.listar().subscribe(productos &#x3D;&gt; {
+      this.totalProductos &#x3D; productos.length;
+      this.conDescuento &#x3D; productos.filter(p &#x3D;&gt; p.descuento).length;
+      this.valorInventario &#x3D; productos.reduce((suma, p) &#x3D;&gt; suma + p.precio, 0);
+    });
+
+    // Ventas mensuales desde el JSON local (HttpClient + subscribe).
+    this.estadisticasService.obtenerVentas().subscribe(data &#x3D;&gt; {
+      this.ventas &#x3D; data;
+      this.totalVendido &#x3D; data.ventas.reduce((s, v) &#x3D;&gt; s + v.monto, 0);
+      this.totalUnidades &#x3D; data.ventas.reduce((s, v) &#x3D;&gt; s + v.unidades, 0);
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;hero&quot;&gt;
+  &lt;h1 class&#x3D;&quot;hero__titulo&quot;&gt;👑 Panel de &lt;span&gt;Administración&lt;/span&gt;&lt;/h1&gt;
+  &lt;p class&#x3D;&quot;hero__subtitulo&quot;&gt;Resumen general de la tienda.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class&#x3D;&quot;container py-5&quot;&gt;
+
+  &lt;!-- Tarjetas de estadísticas en grilla de 12 columnas --&gt;
+  &lt;div class&#x3D;&quot;row g-4 mb-4&quot;&gt;
+    &lt;div class&#x3D;&quot;col-12 col-sm-6 col-lg-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ totalProductos }}&lt;/div&gt;
+        &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Productos&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-12 col-sm-6 col-lg-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ totalCategorias }}&lt;/div&gt;
+        &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Categorías&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-12 col-sm-6 col-lg-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ conDescuento }}&lt;/div&gt;
+        &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Con descuento&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-12 col-sm-6 col-lg-3&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ valorInventario | clp }}&lt;/div&gt;
+        &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Valor inventario&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;text-center mb-5&quot;&gt;
+    &lt;a class&#x3D;&quot;btn-principal&quot; routerLink&#x3D;&quot;/admin/productos&quot;&gt;Gestionar productos →&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;!-- &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Ventas mensuales (datos del JSON local) &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; --&gt;
+  &lt;div *ngIf&#x3D;&quot;ventas&quot;&gt;
+    &lt;h2 class&#x3D;&quot;seccion-titulo&quot;&gt;Ventas {{ ventas.anio }}&lt;/h2&gt;
+
+    &lt;!-- Tarjetas resumen --&gt;
+    &lt;div class&#x3D;&quot;row g-4 mb-4&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+          &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ totalVendido | clp }}&lt;/div&gt;
+          &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Total vendido&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+        &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+          &lt;div class&#x3D;&quot;stat-card__numero&quot;&gt;{{ totalUnidades }}&lt;/div&gt;
+          &lt;div class&#x3D;&quot;stat-card__label&quot;&gt;Unidades vendidas&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Tabla de ventas por mes --&gt;
+    &lt;div class&#x3D;&quot;tabla-responsive&quot;&gt;
+      &lt;table class&#x3D;&quot;tabla&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Mes&lt;/th&gt;
+            &lt;th&gt;Monto&lt;/th&gt;
+            &lt;th&gt;Unidades&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr *ngFor&#x3D;&quot;let v of ventas.ventas&quot;&gt;
+            &lt;td&gt;{{ v.mes }}&lt;/td&gt;
+            &lt;td&gt;{{ v.monto | clp }}&lt;/td&gt;
+            &lt;td&gt;{{ v.unidades }}&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./admin-dashboard.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.stat-card {
+  background: linear-gradient(145deg, var(--color-tarjeta), var(--color-secundario));
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-lg);
+  text-align: center;
+  border: 1px solid var(--color-borde);
+  height: 100%;
+  animation: scaleBounce 0.5s ease forwards;
+}
+
+.stat-card__numero {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-acento);
+}
+
+.stat-card__label {
+  font-size: 0.9rem;
+  color: rgba(240, 240, 240, 0.6);
+  margin-top: 4px;
+}
+
+/* Tabla de ventas mensuales */
+.tabla-responsive { overflow-x: auto; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(145deg, var(--color-tarjeta), var(--color-secundario));
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tabla th { font-family: var(--fuente-titulo); color: var(--color-dorado); }
+.tabla td { color: rgba(240, 240, 240, 0.85); }
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="hero">  <h1 class="hero__titulo">👑 Panel de <span>Administración</span></h1>  <p class="hero__subtitulo">Resumen general de la tienda.</p></section><section class="container py-5">  <!-- Tarjetas de estadísticas en grilla de 12 columnas -->  <div class="row g-4 mb-4">    <div class="col-12 col-sm-6 col-lg-3">      <div class="stat-card">        <div class="stat-card__numero">{{ totalProductos }}</div>        <div class="stat-card__label">Productos</div>      </div>    </div>    <div class="col-12 col-sm-6 col-lg-3">      <div class="stat-card">        <div class="stat-card__numero">{{ totalCategorias }}</div>        <div class="stat-card__label">Categorías</div>      </div>    </div>    <div class="col-12 col-sm-6 col-lg-3">      <div class="stat-card">        <div class="stat-card__numero">{{ conDescuento }}</div>        <div class="stat-card__label">Con descuento</div>      </div>    </div>    <div class="col-12 col-sm-6 col-lg-3">      <div class="stat-card">        <div class="stat-card__numero">{{ valorInventario | clp }}</div>        <div class="stat-card__label">Valor inventario</div>      </div>    </div>  </div>  <div class="text-center mb-5">    <a class="btn-principal" routerLink="/admin/productos">Gestionar productos →</a>  </div>  <!-- ===== Ventas mensuales (datos del JSON local) ===== -->  <div *ngIf="ventas">    <h2 class="seccion-titulo">Ventas {{ ventas.anio }}</h2>    <!-- Tarjetas resumen -->    <div class="row g-4 mb-4">      <div class="col-12 col-md-6">        <div class="stat-card">          <div class="stat-card__numero">{{ totalVendido | clp }}</div>          <div class="stat-card__label">Total vendido</div>        </div>      </div>      <div class="col-12 col-md-6">        <div class="stat-card">          <div class="stat-card__numero">{{ totalUnidades }}</div>          <div class="stat-card__label">Unidades vendidas</div>        </div>      </div>    </div>    <!-- Tabla de ventas por mes -->    <div class="tabla-responsive">      <table class="tabla">        <thead>          <tr>            <th>Mes</th>            <th>Monto</th>            <th>Unidades</th>          </tr>        </thead>        <tbody>          <tr *ngFor="let v of ventas.ventas">            <td>{{ v.mes }}</td>            <td>{{ v.monto | clp }}</td>            <td>{{ v.unidades }}</td>          </tr>        </tbody>      </table>    </div>  </div></section></div>'
+    var COMPONENTS = [{'name': 'AdminDashboardComponent', 'selector': 'app-admin-dashboard'},{'name': 'AdminProductosComponent', 'selector': 'app-admin-productos'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'PreventasComponent', 'selector': 'app-preventas'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'ProductosComponent', 'selector': 'app-productos'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminDashboardComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminDashboardComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

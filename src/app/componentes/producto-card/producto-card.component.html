@@ -1,0 +1,36 @@
+<article class="juego-card">
+  <div class="juego-card__img">
+    <img *ngIf="juego.imagen" [src]="juego.imagen" [alt]="juego.nombre">
+    <!-- Placeholder cuando el producto no tiene imagen -->
+    <div class="juego-card__sin-img" *ngIf="!juego.imagen">🎲</div>
+
+    <!-- *ngIf: badge de descuento o "sin descuento" -->
+    <span class="juego-card__descuento" *ngIf="juego.descuento">-{{ juego.descuento }}% OFF</span>
+    <span class="juego-card__sin-descuento" *ngIf="!juego.descuento">Sin descuento</span>
+  </div>
+
+  <div class="juego-card__body">
+    <h3 class="juego-card__nombre">{{ juego.nombre }}</h3>
+
+    <div class="juego-card__precios">
+      <!-- Pipe personalizado clp para el formato de precio -->
+      <span class="juego-card__precio">{{ juego.precio | clp }}</span>
+      <span class="juego-card__precio-old" *ngIf="juego.precioAnterior">
+        {{ juego.precioAnterior | clp }}
+      </span>
+    </div>
+
+    <div class="juego-card__info">
+      <span>👥 {{ juego.jugadores }} jugadores</span>
+      <span>⏱️ {{ juego.duracion }}</span>
+    </div>
+
+    <div class="juego-card__botones">
+      <a class="btn-secundario juego-card__btn" [routerLink]="['/detalle', juego.id]">Ver Detalle</a>
+      <!-- El botón de comprar solo aparece si el padre lo habilita (rol cliente) -->
+      <button class="btn-principal juego-card__btn" *ngIf="puedeComprar" (click)="onAgregar()">
+        🛒 Agregar
+      </button>
+    </div>
+  </div>
+</article>

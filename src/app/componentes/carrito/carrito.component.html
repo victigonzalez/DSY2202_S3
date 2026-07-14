@@ -1,0 +1,56 @@
+<section class="hero">
+  <h1 class="hero__titulo">🛒 Mi <span>Carrito</span></h1>
+</section>
+
+<section class="container py-5">
+
+  <!-- Carrito con productos -->
+  <div *ngIf="items.length > 0">
+    <div class="tabla-responsive">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Juego</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items">
+            <td>{{ item.juego.nombre }}</td>
+            <td>{{ item.juego.precio | clp }}</td>
+            <td>
+              <!-- ngModel para la cantidad -->
+              <input type="number" min="1" class="form-control input-cantidad"
+                     [(ngModel)]="item.cantidad"
+                     (ngModelChange)="cambiarCantidad(item.juego.id, item.cantidad)">
+            </td>
+            <td>{{ (item.juego.precio * item.cantidad) | clp }}</td>
+            <td>
+              <button class="btn-quitar" (click)="quitar(item.juego.id)">✖</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="carrito__total">
+      <span>Total:</span>
+      <strong>{{ total | clp }}</strong>
+    </div>
+
+    <div class="carrito__acciones">
+      <button class="btn-secundario" (click)="vaciar()">Vaciar carrito</button>
+      <button class="btn-principal" (click)="finalizarCompra()">Finalizar compra</button>
+    </div>
+  </div>
+
+  <!-- Carrito vacío -->
+  <div class="carrito__vacio" *ngIf="items.length === 0">
+    <p>Tu carrito está vacío.</p>
+    <a class="btn-principal" routerLink="/">Ir al catálogo</a>
+  </div>
+
+</section>

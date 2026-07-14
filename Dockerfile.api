@@ -1,0 +1,17 @@
+# ============================================================
+# Dockerfile de la API REST (json-server)
+# Sirve db.json como API REST con GET, POST, PUT y DELETE.
+# ============================================================
+FROM node:18-alpine
+WORKDIR /api
+
+# Instalar json-server
+RUN npm install -g json-server@0.17.4
+
+# Copiar la base de datos JSON
+COPY db.json ./
+
+EXPOSE 3000
+
+# --host 0.0.0.0 permite que la API sea accesible desde fuera del contenedor
+CMD ["json-server", "--watch", "db.json", "--host", "0.0.0.0", "--port", "3000"]

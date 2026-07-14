@@ -1,0 +1,25 @@
+# ============================================================
+# docker-compose: levanta la app Angular y la API json-server
+# ------------------------------------------------------------
+#   web  → app Angular servida por nginx  (http://localhost:8080)
+#   api  → API REST json-server           (http://localhost:3000)
+# ============================================================
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: taberna-api
+    ports:
+      - "3000:3000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taberna-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api

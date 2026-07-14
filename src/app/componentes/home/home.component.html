@@ -1,0 +1,25 @@
+<!-- Banner principal -->
+<section class="hero">
+  <h1 class="hero__titulo">Bienvenido a <span>La Taberna del Dado</span></h1>
+  <p class="hero__subtitulo">
+    Tu tienda favorita de juegos de mesa. Descubre mundos, desafía tu mente
+    y comparte momentos inolvidables.
+  </p>
+  <a class="btn-principal" [routerLink]="['/productos', categorias[0].slug]">Explorar Catálogo</a>
+</section>
+
+<!-- Grilla de categorías -->
+<section class="categorias">
+  <h2 class="seccion-titulo">Nuestras Categorías</h2>
+
+  <div class="categorias__grid">
+    <!-- Una tarjeta por categoría, generada dinámicamente -->
+    <a class="categoria-card" *ngFor="let cat of categorias"
+       [routerLink]="['/productos', cat.slug]">
+      <div class="categoria-card__icono">{{ cat.icono }}</div>
+      <h3 class="categoria-card__nombre">{{ cat.nombre }}</h3>
+      <p class="categoria-card__desc">{{ cat.descripcion }}</p>
+      <span class="categoria-card__btn">Ver Juegos →</span>
+    </a>
+  </div>
+</section>

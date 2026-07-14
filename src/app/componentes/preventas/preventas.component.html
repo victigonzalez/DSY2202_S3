@@ -1,0 +1,32 @@
+<section class="hero">
+  <h1 class="hero__titulo">🚀 {{ datos?.titulo || 'Preventas' }}</h1>
+  <p class="hero__subtitulo">Reserva los próximos lanzamientos antes que nadie.</p>
+</section>
+
+<section class="container py-5">
+
+  <!-- Estado de carga -->
+  <p class="texto-centro" *ngIf="cargando">Cargando preventas...</p>
+
+  <!-- Error al consumir el JSON -->
+  <p class="texto-centro" *ngIf="error">No se pudieron cargar las preventas.</p>
+
+  <!-- Tarjetas de preventas (grilla de 12 columnas) -->
+  <div class="row g-4" *ngIf="datos">
+    <div class="col-12 col-sm-6 col-lg-4" *ngFor="let p of datos.preventas">
+      <div class="preventa-card">
+        <div class="preventa-card__img">
+          <img [src]="p.imagen" [alt]="p.nombre">
+          <span class="preventa-card__badge">Preventa</span>
+        </div>
+        <div class="preventa-card__body">
+          <h3 class="preventa-card__nombre">{{ p.nombre }}</h3>
+          <p class="preventa-card__desc">{{ p.descripcion }}</p>
+          <div class="preventa-card__precio">{{ p.precio | clp }}</div>
+          <div class="preventa-card__fecha">📅 Lanzamiento: {{ p.lanzamiento }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

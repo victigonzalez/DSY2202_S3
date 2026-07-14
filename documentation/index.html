@@ -1,0 +1,348 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>La Taberna del Dado</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">La Taberna del Dado</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>🎲 La Taberna del Dado — Angular</h1>
+<p>Tienda de juegos de mesa desarrollada en <strong>Angular 18</strong> con <strong>Bootstrap 5</strong>,
+manejo de <strong>roles</strong>, <strong>carrito de compras</strong>, <strong>panel de administración</strong>,
+<strong>formularios reactivos</strong>, <strong>pruebas unitarias</strong> y documentación con <strong>Compodoc</strong>.</p>
+<h2>Cómo ejecutar</h2>
+<p>Esta app consume una <strong>API REST</strong> (json-server) para el CRUD de productos, así que
+hay que levantar el backend <strong>y</strong> el frontend. Lo más simple es el script combinado:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install          # instalar dependencias
+npm run start:full   # levanta la API (json-server) y la app a la vez</code></pre></div><p>O en dos terminales por separado:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run api          # backend REST en http://localhost:3000 (json-server sobre db.json)
+ng serve             # frontend en http://localhost:4200
+ng test              # pruebas unitarias (Jasmine + Karma)
+npm run compodoc     # regenerar la documentación en documentation/</code></pre></div><blockquote>
+<p>Requiere Node.js 18+ y Angular CLI 18.</p>
+</blockquote>
+<h2>CRUD sobre API REST (GET, POST, PUT, DELETE)</h2>
+<p>El catálogo de productos vive en <code>db.json</code> y se sirve como API REST con <strong>json-server</strong>.
+<code>ProductoService</code> consume esa API con <code>HttpClient</code> implementando el CRUD completo:</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Método HTTP</th><th>Servicio</th><th>Uso en la app</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td><code>listar()</code>, <code>porCategoria()</code>, <code>porId()</code></td><td>Catálogo, detalle y dashboard</td></tr>
+<tr><td>POST</td><td><code>agregar()</code></td><td>Crear producto (admin)</td></tr>
+<tr><td>PUT</td><td><code>actualizar()</code></td><td>Editar producto (admin)</td></tr>
+<tr><td>DELETE</td><td><code>eliminar()</code></td><td>Eliminar producto (admin)</td></tr>
+</tbody>
+</table>
+<p>Las operaciones de crear, editar y eliminar están en <strong><code>/admin/productos</code></strong>, una ruta
+protegida con <code>adminGuard</code>: solo el rol administrador puede manipular los datos.</p>
+<h2>Cuentas de prueba</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Rol</th><th>Correo</th><th>Contraseña</th></tr>
+</thead>
+<tbody>
+<tr><td>Administrador</td><td><a href="mailto:admin@latabernadeldado.cl">admin@latabernadeldado.cl</a></td><td>Admin123</td></tr>
+<tr><td>Cliente</td><td><a href="mailto:cliente@correo.cl">cliente@correo.cl</a></td><td>Cliente123</td></tr>
+</tbody>
+</table>
+<h2>Roles y navegación</h2>
+<ul>
+<li><strong>Visitante</strong> (sin sesión): ve el catálogo, login y registro.</li>
+<li><strong>Cliente</strong>: ve el <strong>carrito</strong> (con contador) y puede agregar productos desde el catálogo y el detalle.</li>
+<li><strong>Administrador</strong>: ve el <strong>Dashboard</strong> y la <strong>gestión de productos (inventario)</strong>.</li>
+</ul>
+<p>Las rutas de admin están protegidas con <code>adminGuard</code> y las de cliente con <code>authGuard</code>,
+de modo que las restricciones son reales: si intentas entrar sin permiso, te redirige.</p>
+<h2>Estructura</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">src/
+├── styles.css                  # CSS GLOBAL (variables, animaciones, formularios, footer)
+├── assets/img/                 # Imágenes (assets)
+└── app/
+    ├── app.component.*         # Raíz: navbar + &lt;router-outlet&gt; + footer
+    ├── app.config.ts           # Configuración de la app (providers, router)
+    ├── app.routes.ts           # Rutas + guards
+    ├── models/                 # Interfaces: Juego, Categoria, Usuario
+    ├── data/                   # Datos estáticos: juegos.ts, categorias.ts
+    ├── services/               # AuthService, ProductoService, CarritoService
+    ├── guards/                 # authGuard, adminGuard
+    ├── pipes/                  # ClpPipe (formato de precio en pesos)
+    ├── validadores/            # Validadores reactivos (password, edad, coincidencia)
+    └── componentes/
+        ├── navbar/             # Navegación dinámica según rol
+        ├── footer/
+        ├── home/               # Categorías (*ngFor)
+        ├── productos/          # Listado + filtro (ngModel) + grilla 12 col
+        ├── producto-card/      # Hijo: &#64;Input juego, &#64;Output agregar
+        ├── detalle/            # /detalle/:id
+        ├── carrito/            # Carrito de compras (cliente)
+        ├── admin-dashboard/    # Dashboard del admin
+        ├── admin-productos/    # Inventario / CRUD de productos
+        ├── login/  registro/  recuperar/  perfil/   # Formularios reactivos</code></pre></div><h2>Arquitectura de módulos</h2>
+<p>El proyecto usa <strong>componentes standalone</strong>, el enfoque recomendado en Angular 18.
+En esta arquitectura, <code>app.config.ts</code> cumple el rol del antiguo <code>AppModule</code>
+(registra el router y los providers) y cada componente declara sus propias
+dependencias en su array <code>imports</code>. No se usan <code>NgModule</code> clásicos porque
+los componentes standalone los reemplazan.</p>
+<h2>Formularios reactivos y validaciones</h2>
+<p>Los cuatro formularios (login, registro, recuperar, perfil) usan <code>ReactiveFormsModule</code>.
+Validaciones de la contraseña (4+): longitud 6-18, al menos una mayúscula, al menos
+un número y coincidencia entre las dos contraseñas. Además: campos obligatorios
+(excepto dirección), formato de email y edad mínima de 13 años. Cada formulario
+tiene botón de enviar y de limpiar, y muestra mensajes de error por campo.</p>
+<h2>Directivas y paso de datos</h2>
+<ul>
+<li><strong>ngFor</strong>: categorías (navbar, home, footer), productos, tablas.</li>
+<li><strong>ngIf</strong>: badges de descuento, estados vacíos, enlaces según rol.</li>
+<li><strong>ngModel</strong>: buscador de productos, cantidades del carrito, formulario de inventario.</li>
+<li><strong>@Input / @Output</strong>: <code>producto-card</code> recibe el juego y emite el evento de &quot;agregar&quot;.</li>
+<li><strong>Servicios</strong>: <code>CarritoService</code> y <code>AuthService</code> comparten estado entre componentes.</li>
+</ul>
+<h2>Responsividad</h2>
+<p>Se usa la <strong>grilla de 12 columnas de Bootstrap</strong> (<code>row</code>, <code>col-12 col-sm-6 col-lg-4</code>,
+etc.), adaptando el diseño a <strong>móvil, tablet y escritorio</strong>.</p>
+<h2>Pruebas unitarias (Jasmine + Karma)</h2>
+<p>Se incluyen <strong>4 archivos</strong> de pruebas:</p>
+<ol>
+<li><code>validadores/validadores.spec.ts</code> — validadores de contraseña, coincidencia y edad.</li>
+<li><code>componentes/registro/registro.component.spec.ts</code> — creación y validez del formulario.</li>
+<li><code>services/auth.service.spec.ts</code> — login, roles, logout y registro.</li>
+<li><code>services/carrito.service.spec.ts</code> — agregar, cantidades, total y vaciar.</li>
+</ol>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng test</code></pre></div><blockquote>
+<p>Si no tienes Chrome, define la variable <code>CHROME_BIN</code> apuntando a tu navegador
+basado en Chromium (por ejemplo Brave) antes de ejecutar <code>ng test</code>.</p>
+</blockquote>
+<h2>Consumo de datos con HttpClient</h2>
+<p>La app consume datos desde tres fuentes reales usando <code>HttpClient</code>
+(habilitado con <code>provideHttpClient()</code> en <code>app.config.ts</code>):</p>
+<ol>
+<li><strong>JSON local</strong> — <code>src/assets/data/ventas-mensuales.json</code>, consumido por
+<code>EstadisticasService</code> y mostrado en el <strong>dashboard de admin</strong> (tarjetas + tabla).</li>
+<li><strong>JSON publicable</strong> — <code>src/assets/data/preventas.json</code>, consumido por
+<code>PreventasService</code> y mostrado en la ruta pública <strong><code>/preventas</code></strong>. Para usar la
+URL pública, publica el archivo en GitHub Pages y reemplaza la constante <code>URL</code>
+del servicio (hay un comentario que lo indica).</li>
+<li><strong>API real</strong> — <code>TipoCambioService</code> consume <code>https://mindicador.cl/api/dolar</code>;
+<code>AppComponent</code> procesa el valor y la fecha, y el <strong>footer</strong> muestra el dólar observado.</li>
+</ol>
+<blockquote>
+<p>El flujo es: JSON/API → Servicio Angular → Observable → subscribe → Componente → HTML.</p>
+</blockquote>
+<h2>Documentación (Compodoc)</h2>
+<p>La documentación generada está en la carpeta <strong><code>documentation/</code></strong>.
+Para regenerarla:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run compodoc</code></pre></div><p>Luego abre <code>documentation/index.html</code> en el navegador.</p>
+<h2>Autor</h2>
+<p>Víctor González — Desarrollo Full Stack II (DSY2202), Duoc UC</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

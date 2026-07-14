@@ -1,0 +1,52 @@
+<section class="hero">
+  <h1 class="hero__titulo">🔑 Iniciar <span>Sesión</span></h1>
+</section>
+
+<section class="auth">
+  <div class="auth__card">
+    <p class="auth__subtitulo">Ingresa a tu cuenta para acceder a tus recompensas.</p>
+
+    <!-- Credenciales de prueba -->
+    <div class="auth__demo">
+      <strong>Cuentas de prueba:</strong><br>
+      👑 Admin: <code>admin&#64;latabernadeldado.cl</code> / <code>Admin123</code><br>
+      🎮 Cliente: <code>cliente&#64;correo.cl</code> / <code>Cliente123</code>
+    </div>
+
+    <!-- Mensaje de error si las credenciales son incorrectas -->
+    <div class="error mb-3" *ngIf="errorLogin">
+      Correo o contraseña incorrectos.
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()">
+      <div class="mb-3">
+        <label class="form-label" for="correo">Correo Electrónico</label>
+        <input type="email" id="correo" class="form-control" formControlName="correo"
+               placeholder="ejemplo@correo.cl">
+        <div class="error" *ngIf="(f['correo'].touched || enviado) && f['correo'].errors?.['required']">
+          El correo es obligatorio.
+        </div>
+        <div class="error" *ngIf="(f['correo'].touched || enviado) && f['correo'].errors?.['email']">
+          El correo no tiene un formato válido.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="password">Contraseña</label>
+        <input type="password" id="password" class="form-control" formControlName="password"
+               placeholder="Tu contraseña">
+        <div class="error" *ngIf="(f['password'].touched || enviado) && f['password'].errors?.['required']">
+          La contraseña es obligatoria.
+        </div>
+      </div>
+
+      <div class="auth__botones">
+        <button type="submit" class="btn-principal">Ingresar</button>
+        <button type="button" class="btn-secundario" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+
+    <p class="auth__link">¿No tienes cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
+    <p class="auth__link">¿Olvidaste tu contraseña? <a routerLink="/recuperar">Recupérala aquí</a></p>
+  </div>
+</section>

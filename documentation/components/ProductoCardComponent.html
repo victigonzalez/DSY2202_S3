@@ -1,0 +1,826 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>La Taberna del Dado</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">La Taberna del Dado</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ProductoCardComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/componentes/producto-card/producto-card.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Tarjeta de producto reutilizable (componente &quot;hijo&quot;).</p>
+<p>Recibe el juego a mostrar por @Input y avisa al componente &quot;padre&quot;
+cuando el usuario quiere agregarlo al carrito mediante @Output.
+Así se demuestra el paso de datos entre componentes.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-producto-card</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>ClpPipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./producto-card.component.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./producto-card.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./producto-card.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/ProductosComponent.html" target="_self" >ProductosComponent</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>ClpPipe</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onAgregar" >onAgregar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#juego" >juego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#puedeComprar" >puedeComprar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">O</span><a href="#agregar" >agregar</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+</section>
+
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="juego"></a>
+                        <b>juego</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/componentes/producto-card/producto-card.component.ts:23</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Juego que muestra la tarjeta (lo entrega el componente padre).</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="puedeComprar"></a>
+                        <b>puedeComprar</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/componentes/producto-card/producto-card.component.ts:26</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Indica si se debe mostrar el botón &quot;Agregar al carrito&quot;.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="agregar"></a>
+                        <b>agregar</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/componentes/producto-card/producto-card.component.ts:29</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Evento que se emite al padre cuando se agrega el juego al carrito.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onAgregar"></a>
+                    <span class="name">
+                        <span ><b>onAgregar</b></span>
+                        <a href="#onAgregar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onAgregar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/componentes/producto-card/producto-card.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lanza el evento hacia el componente padre.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input, Output, EventEmitter } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { Juego } from &#x27;../../models/juego&#x27;;
+import { ClpPipe } from &#x27;../../pipes/clp.pipe&#x27;;
+
+/**
+ * Tarjeta de producto reutilizable (componente &quot;hijo&quot;).
+ *
+ * Recibe el juego a mostrar por @Input y avisa al componente &quot;padre&quot;
+ * cuando el usuario quiere agregarlo al carrito mediante @Output.
+ * Así se demuestra el paso de datos entre componentes.
+ */
+@Component({
+  selector: &#x27;app-producto-card&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterLink, ClpPipe],
+  templateUrl: &#x27;./producto-card.component.html&#x27;,
+  styleUrl: &#x27;./producto-card.component.css&#x27;
+})
+export class ProductoCardComponent {
+  /** Juego que muestra la tarjeta (lo entrega el componente padre). */
+  @Input() juego!: Juego;
+
+  /** Indica si se debe mostrar el botón &quot;Agregar al carrito&quot;. */
+  @Input() puedeComprar &#x3D; false;
+
+  /** Evento que se emite al padre cuando se agrega el juego al carrito. */
+  @Output() agregar &#x3D; new EventEmitter&lt;Juego&gt;();
+
+  /** Lanza el evento hacia el componente padre. */
+  onAgregar(): void {
+    this.agregar.emit(this.juego);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;article class&#x3D;&quot;juego-card&quot;&gt;
+  &lt;div class&#x3D;&quot;juego-card__img&quot;&gt;
+    &lt;img *ngIf&#x3D;&quot;juego.imagen&quot; [src]&#x3D;&quot;juego.imagen&quot; [alt]&#x3D;&quot;juego.nombre&quot;&gt;
+    &lt;!-- Placeholder cuando el producto no tiene imagen --&gt;
+    &lt;div class&#x3D;&quot;juego-card__sin-img&quot; *ngIf&#x3D;&quot;!juego.imagen&quot;&gt;🎲&lt;/div&gt;
+
+    &lt;!-- *ngIf: badge de descuento o &quot;sin descuento&quot; --&gt;
+    &lt;span class&#x3D;&quot;juego-card__descuento&quot; *ngIf&#x3D;&quot;juego.descuento&quot;&gt;-{{ juego.descuento }}% OFF&lt;/span&gt;
+    &lt;span class&#x3D;&quot;juego-card__sin-descuento&quot; *ngIf&#x3D;&quot;!juego.descuento&quot;&gt;Sin descuento&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;juego-card__body&quot;&gt;
+    &lt;h3 class&#x3D;&quot;juego-card__nombre&quot;&gt;{{ juego.nombre }}&lt;/h3&gt;
+
+    &lt;div class&#x3D;&quot;juego-card__precios&quot;&gt;
+      &lt;!-- Pipe personalizado clp para el formato de precio --&gt;
+      &lt;span class&#x3D;&quot;juego-card__precio&quot;&gt;{{ juego.precio | clp }}&lt;/span&gt;
+      &lt;span class&#x3D;&quot;juego-card__precio-old&quot; *ngIf&#x3D;&quot;juego.precioAnterior&quot;&gt;
+        {{ juego.precioAnterior | clp }}
+      &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;juego-card__info&quot;&gt;
+      &lt;span&gt;👥 {{ juego.jugadores }} jugadores&lt;/span&gt;
+      &lt;span&gt;⏱️ {{ juego.duracion }}&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;juego-card__botones&quot;&gt;
+      &lt;a class&#x3D;&quot;btn-secundario juego-card__btn&quot; [routerLink]&#x3D;&quot;[&#x27;/detalle&#x27;, juego.id]&quot;&gt;Ver Detalle&lt;/a&gt;
+      &lt;!-- El botón de comprar solo aparece si el padre lo habilita (rol cliente) --&gt;
+      &lt;button class&#x3D;&quot;btn-principal juego-card__btn&quot; *ngIf&#x3D;&quot;puedeComprar&quot; (click)&#x3D;&quot;onAgregar()&quot;&gt;
+        🛒 Agregar
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./producto-card.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.juego-card {
+  background: linear-gradient(145deg, var(--color-tarjeta), var(--color-secundario));
+  border-radius: var(--radio-borde-lg);
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all var(--transicion-media);
+  animation: fadeInUp 0.5s ease forwards;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.juego-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-dorado);
+  box-shadow: 0 8px 30px rgba(245, 166, 35, 0.2);
+}
+
+.juego-card__img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.juego-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transicion-media);
+}
+
+.juego-card:hover .juego-card__img img { transform: scale(1.08); }
+
+.juego-card__descuento {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--color-acento);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: shake 3s ease infinite;
+}
+
+.juego-card__sin-descuento {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+}
+
+.juego-card__body {
+  padding: var(--espaciado-md);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.juego-card__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  color: var(--color-dorado);
+  margin-bottom: var(--espaciado-xs);
+}
+
+.juego-card__precios {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-sm);
+  margin-bottom: var(--espaciado-xs);
+}
+
+.juego-card__precio {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-verde);
+}
+
+.juego-card__precio-old {
+  font-size: 0.9rem;
+  color: rgba(240, 240, 240, 0.4);
+  text-decoration: line-through;
+}
+
+.juego-card__info {
+  display: flex;
+  gap: var(--espaciado-sm);
+  font-size: 0.82rem;
+  color: rgba(240, 240, 240, 0.5);
+  margin-bottom: var(--espaciado-md);
+  flex-wrap: wrap;
+}
+
+.juego-card__botones {
+  margin-top: auto;
+  display: flex;
+  gap: var(--espaciado-xs);
+}
+
+.juego-card__btn {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+}
+
+/* Placeholder cuando el producto no tiene imagen */
+.juego-card__sin-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--color-secundario), var(--color-primario));
+  color: rgba(245, 166, 35, 0.4);
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><article class="juego-card">  <div class="juego-card__img">    <img *ngIf="juego.imagen" [src]="juego.imagen" [alt]="juego.nombre">    <!-- Placeholder cuando el producto no tiene imagen -->    <div class="juego-card__sin-img" *ngIf="!juego.imagen">🎲</div>    <!-- *ngIf: badge de descuento o "sin descuento" -->    <span class="juego-card__descuento" *ngIf="juego.descuento">-{{ juego.descuento }}% OFF</span>    <span class="juego-card__sin-descuento" *ngIf="!juego.descuento">Sin descuento</span>  </div>  <div class="juego-card__body">    <h3 class="juego-card__nombre">{{ juego.nombre }}</h3>    <div class="juego-card__precios">      <!-- Pipe personalizado clp para el formato de precio -->      <span class="juego-card__precio">{{ juego.precio | clp }}</span>      <span class="juego-card__precio-old" *ngIf="juego.precioAnterior">        {{ juego.precioAnterior | clp }}      </span>    </div>    <div class="juego-card__info">      <span>👥 {{ juego.jugadores }} jugadores</span>      <span>⏱️ {{ juego.duracion }}</span>    </div>    <div class="juego-card__botones">      <a class="btn-secundario juego-card__btn" [routerLink]="[\'/detalle\', juego.id]">Ver Detalle</a>      <!-- El botón de comprar solo aparece si el padre lo habilita (rol cliente) -->      <button class="btn-principal juego-card__btn" *ngIf="puedeComprar" (click)="onAgregar()">        🛒 Agregar      </button>    </div>  </div></article></div>'
+    var COMPONENTS = [{'name': 'AdminDashboardComponent', 'selector': 'app-admin-dashboard'},{'name': 'AdminProductosComponent', 'selector': 'app-admin-productos'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NavbarComponent', 'selector': 'app-navbar'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'PreventasComponent', 'selector': 'app-preventas'},{'name': 'ProductoCardComponent', 'selector': 'app-producto-card'},{'name': 'ProductosComponent', 'selector': 'app-productos'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ProductoCardComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProductoCardComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

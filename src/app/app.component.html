@@ -1,0 +1,10 @@
+<!-- Barra de navegación (visible en todas las páginas) -->
+<app-navbar></app-navbar>
+
+<!-- Contenido que cambia según la ruta -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer: recibe el valor y la fecha del dólar procesados por AppComponent -->
+<app-footer [dolarValor]="dolarValor" [dolarFecha]="dolarFecha"></app-footer>

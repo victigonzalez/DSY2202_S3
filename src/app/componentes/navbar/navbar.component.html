@@ -1,0 +1,76 @@
+<nav class="navbar navbar-expand-lg navbar-dark taberna-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand taberna-brand" routerLink="/">
+      <span class="taberna-dado">🎲</span>
+      La Taberna del Dado
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+            aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="activo"
+             [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        </li>
+
+        <!-- Categorías (ngFor) -->
+        <li class="nav-item" *ngFor="let cat of categorias">
+          <a class="nav-link" [routerLink]="['/productos', cat.slug]" routerLinkActive="activo">
+            {{ cat.nombre }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/preventas" routerLinkActive="activo">Preventas</a>
+        </li>
+
+        <!-- Visitante sin sesión -->
+        <ng-container *ngIf="!usuario">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login" routerLinkActive="activo">Iniciar Sesión</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/registro" routerLinkActive="activo">Registro</a>
+          </li>
+        </ng-container>
+
+        <!-- Cliente -->
+        <ng-container *ngIf="usuario && usuario.rol === 'cliente'">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/carrito" routerLinkActive="activo">
+              🛒 Carrito <span class="badge-carrito" *ngIf="cantidadCarrito > 0">{{ cantidadCarrito }}</span>
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Admin -->
+        <ng-container *ngIf="usuario && usuario.rol === 'admin'">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="activo">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/productos" routerLinkActive="activo">Productos</a>
+          </li>
+        </ng-container>
+
+        <!-- Cualquier usuario logueado -->
+        <ng-container *ngIf="usuario">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/perfil" routerLinkActive="activo">Mi Perfil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-salir" (click)="cerrarSesion()">Salir ({{ usuario.usuario }})</a>
+          </li>
+        </ng-container>
+
+      </ul>
+    </div>
+  </div>
+</nav>

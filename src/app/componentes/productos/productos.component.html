@@ -1,0 +1,34 @@
+<!-- Encabezado de la categoría -->
+<section class="hero" *ngIf="categoria">
+  <h1 class="hero__titulo">{{ categoria.icono }} {{ categoria.nombre }}</h1>
+  <p class="hero__subtitulo">{{ categoria.descripcion }}</p>
+</section>
+
+<section class="container py-5">
+  <h2 class="seccion-titulo">Juegos Disponibles</h2>
+
+  <!-- Buscador con ngModel -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 col-md-6">
+      <input type="text" class="form-control" [(ngModel)]="filtro"
+             placeholder="🔍 Buscar juego por nombre...">
+    </div>
+  </div>
+
+  <!-- Grilla de 12 columnas de Bootstrap: 1 col en móvil, 2 en tablet, 3 en escritorio -->
+  <div class="row g-4">
+    <div class="col-12 col-sm-6 col-lg-4" *ngFor="let juego of juegosFiltrados">
+      <!-- Componente hijo: recibe el juego y emite el evento de agregar -->
+      <app-producto-card
+        [juego]="juego"
+        [puedeComprar]="puedeComprar"
+        (agregar)="agregarAlCarrito($event)">
+      </app-producto-card>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay resultados -->
+  <p class="texto-vacio" *ngIf="juegosFiltrados.length === 0">
+    No se encontraron juegos.
+  </p>
+</section>

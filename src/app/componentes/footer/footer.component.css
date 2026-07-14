@@ -1,0 +1,7 @@
+
+/* Indicador del dólar observado */
+.footer__dolar {
+  margin-top: var(--espaciado-sm);
+  color: var(--color-dorado) !important;
+  font-size: 0.9rem;
+}

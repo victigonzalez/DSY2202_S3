@@ -1,0 +1,38 @@
+<footer class="footer">
+  <div class="footer__contenedor">
+
+    <div class="footer__seccion">
+      <h3>🎲 La Taberna del Dado</h3>
+      <p>Tu tienda de juegos de mesa favorita. Llevamos la diversión a tu hogar desde 2024.</p>
+      <!-- Dólar observado desde la API (solo se muestra si se obtuvo el valor) -->
+      <p class="footer__dolar" *ngIf="dolarValor">
+        💵 Dólar observado: <strong>${{ dolarValor | number:'1.0-2' }}</strong>
+        <span *ngIf="dolarFecha"> ({{ dolarFecha }})</span>
+      </p>
+    </div>
+
+    <div class="footer__seccion">
+      <h3>Categorías</h3>
+      <!-- Enlaces de categorías generados con *ngFor -->
+      <p *ngFor="let cat of categorias">
+        <a [routerLink]="['/productos', cat.slug]">{{ cat.nombre }}</a>
+      </p>
+    </div>
+
+    <div class="footer__seccion">
+      <h3>Contacto</h3>
+      <p>📍 Av. Libertador 1234, Santiago</p>
+      <p>📧 contacto&#64;latabernadeldado.cl</p>
+      <p>📞 +56 9 1234 5678</p>
+    </div>
+
+    <div class="footer__seccion">
+      <h3>Síguenos</h3>
+      <p>Instagram: &#64;latabernadeldado</p>
+      <p>Facebook: /latabernadeldado</p>
+      <p>TikTok: &#64;latabernadeldado</p>
+    </div>
+
+  </div>
+  <p class="footer__bottom">© {{ anio }} La Taberna del Dado — Todos los derechos reservados.</p>
+</footer>

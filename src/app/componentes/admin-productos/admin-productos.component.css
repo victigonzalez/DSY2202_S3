@@ -1,0 +1,42 @@
+.form-titulo {
+  font-family: var(--fuente-titulo);
+  color: var(--color-dorado);
+  margin-bottom: var(--espaciado-md);
+}
+
+.tabla-responsive { overflow-x: auto; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(145deg, var(--color-tarjeta), var(--color-secundario));
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tabla th { font-family: var(--fuente-titulo); color: var(--color-dorado); }
+.tabla td { color: rgba(240, 240, 240, 0.85); text-transform: capitalize; }
+
+.acciones { display: flex; gap: 8px; }
+
+.btn-editar,
+.btn-eliminar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.texto-vacio {
+  text-align: center;
+  color: rgba(240, 240, 240, 0.5);
+  font-style: italic;
+  padding: var(--espaciado-lg);
+}

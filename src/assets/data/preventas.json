@@ -1,0 +1,29 @@
+{
+  "titulo": "Preventas Exclusivas",
+  "preventas": [
+    {
+      "id": 1,
+      "nombre": "Everdell: Edición Coleccionista",
+      "descripcion": "Preventa de la edición de lujo con miniaturas y árbol 3D.",
+      "precio": 79990,
+      "lanzamiento": "2026-09-15",
+      "imagen": "assets/img/spirit_island.webp"
+    },
+    {
+      "id": 2,
+      "nombre": "Wingspan: Expansión Oceanía",
+      "descripcion": "Nuevas aves y mecánicas acuáticas. Reserva anticipada.",
+      "precio": 32990,
+      "lanzamiento": "2026-08-01",
+      "imagen": "assets/img/dixit.webp"
+    },
+    {
+      "id": 3,
+      "nombre": "Gloomhaven: Segunda Edición",
+      "descripcion": "La épica campaña cooperativa vuelve renovada.",
+      "precio": 119990,
+      "lanzamiento": "2026-10-20",
+      "imagen": "assets/img/pandemic-resena-juego-mesa.jpg"
+    }
+  ]
+}

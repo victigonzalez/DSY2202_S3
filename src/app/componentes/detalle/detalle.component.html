@@ -1,0 +1,48 @@
+<!-- Si el juego existe, mostramos su detalle (*ngIf) -->
+<section class="detalle" *ngIf="juego">
+  <div class="detalle__card">
+
+    <div class="detalle__img">
+      <img *ngIf="juego.imagen" [src]="juego.imagen" [alt]="juego.nombre">
+      <div class="detalle__sin-img" *ngIf="!juego.imagen">🎲</div>
+      <span class="detalle__descuento" *ngIf="juego.descuento">-{{ juego.descuento }}% OFF</span>
+    </div>
+
+    <div class="detalle__info">
+      <h1 class="detalle__nombre">{{ juego.nombre }}</h1>
+
+      <div class="detalle__precios">
+        <!-- Pipe clp para el precio -->
+        <span class="detalle__precio">{{ juego.precio | clp }}</span>
+        <span class="detalle__precio-old" *ngIf="juego.precioAnterior">
+          {{ juego.precioAnterior | clp }}
+        </span>
+      </div>
+
+      <p class="detalle__desc">{{ juego.descripcion }}</p>
+
+      <ul class="detalle__caracteristicas">
+        <li><strong>👥 Jugadores:</strong> {{ juego.jugadores }}</li>
+        <li><strong>⏱️ Duración:</strong> {{ juego.duracion }}</li>
+        <li><strong>🏷️ Categoría:</strong> {{ juego.categoria }}</li>
+      </ul>
+
+      <div class="detalle__botones">
+        <!-- El botón de comprar solo aparece para clientes -->
+        <button class="btn-principal" *ngIf="puedeComprar" (click)="agregarAlCarrito()">
+          🛒 Agregar al carrito
+        </button>
+        <a class="btn-secundario" [routerLink]="['/productos', juego.categoria]">← Volver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Si el id no corresponde a ningún juego -->
+<section class="detalle" *ngIf="!juego">
+  <div class="detalle__no-encontrado">
+    <h2>Juego no encontrado 😕</h2>
+    <p>El juego que buscas no existe o fue retirado del catálogo.</p>
+    <a class="btn-principal" routerLink="/">Volver al inicio</a>
+  </div>
+</section>

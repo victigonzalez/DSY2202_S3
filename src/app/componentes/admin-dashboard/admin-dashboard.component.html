@@ -1,0 +1,81 @@
+<section class="hero">
+  <h1 class="hero__titulo">👑 Panel de <span>Administración</span></h1>
+  <p class="hero__subtitulo">Resumen general de la tienda.</p>
+</section>
+
+<section class="container py-5">
+
+  <!-- Tarjetas de estadísticas en grilla de 12 columnas -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-card__numero">{{ totalProductos }}</div>
+        <div class="stat-card__label">Productos</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-card__numero">{{ totalCategorias }}</div>
+        <div class="stat-card__label">Categorías</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-card__numero">{{ conDescuento }}</div>
+        <div class="stat-card__label">Con descuento</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-card__numero">{{ valorInventario | clp }}</div>
+        <div class="stat-card__label">Valor inventario</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mb-5">
+    <a class="btn-principal" routerLink="/admin/productos">Gestionar productos →</a>
+  </div>
+
+  <!-- ===== Ventas mensuales (datos del JSON local) ===== -->
+  <div *ngIf="ventas">
+    <h2 class="seccion-titulo">Ventas {{ ventas.anio }}</h2>
+
+    <!-- Tarjetas resumen -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-6">
+        <div class="stat-card">
+          <div class="stat-card__numero">{{ totalVendido | clp }}</div>
+          <div class="stat-card__label">Total vendido</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="stat-card">
+          <div class="stat-card__numero">{{ totalUnidades }}</div>
+          <div class="stat-card__label">Unidades vendidas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de ventas por mes -->
+    <div class="tabla-responsive">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Monto</th>
+            <th>Unidades</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of ventas.ventas">
+            <td>{{ v.mes }}</td>
+            <td>{{ v.monto | clp }}</td>
+            <td>{{ v.unidades }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>

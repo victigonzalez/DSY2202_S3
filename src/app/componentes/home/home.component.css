@@ -1,0 +1,61 @@
+/* Estilos propios de la página de inicio (grilla de categorías) */
+.categorias {
+  padding: var(--espaciado-xxl) var(--espaciado-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.categorias__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espaciado-lg);
+}
+
+.categoria-card {
+  background: linear-gradient(145deg, var(--color-tarjeta), var(--color-secundario));
+  border-radius: var(--radio-borde-lg);
+  padding: var(--espaciado-lg);
+  text-align: center;
+  border: 1px solid transparent;
+  transition: all var(--transicion-media);
+  animation: scaleBounce 0.6s ease forwards;
+}
+
+.categoria-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-acento);
+  box-shadow: var(--sombra-acento);
+}
+
+.categoria-card__icono {
+  font-size: 3rem;
+  margin-bottom: var(--espaciado-sm);
+}
+
+.categoria-card__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  color: var(--color-dorado);
+  margin-bottom: var(--espaciado-xs);
+}
+
+.categoria-card__desc {
+  font-size: 0.9rem;
+  color: rgba(240, 240, 240, 0.6);
+  margin-bottom: var(--espaciado-sm);
+}
+
+.categoria-card__btn {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: var(--color-acento);
+  color: #fff;
+  border-radius: 50px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.9rem;
+  transition: all var(--transicion-rapida);
+}
+
+.categoria-card:hover .categoria-card__btn {
+  background-color: var(--color-acento-hover);
+}
