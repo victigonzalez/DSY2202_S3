@@ -1,0 +1,12 @@
+{
+  "anio": 2026,
+  "moneda": "CLP",
+  "ventas": [
+    { "mes": "Enero",      "monto": 1250000, "unidades": 48 },
+    { "mes": "Febrero",    "monto": 980000,  "unidades": 37 },
+    { "mes": "Marzo",      "monto": 1430000, "unidades": 55 },
+    { "mes": "Abril",      "monto": 1610000, "unidades": 62 },
+    { "mes": "Mayo",       "monto": 1385000, "unidades": 51 },
+    { "mes": "Junio",      "monto": 1720000, "unidades": 68 }
+  ]
+}
